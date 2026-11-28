@@ -150,6 +150,8 @@
     th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
     th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); background: var(--surface-2); }
     tr:last-child td { border-bottom: none; font-weight: 700; background: rgba(56, 211, 153, 0.06); }
+    .cliff-table tr:last-child td { font-weight: 600; background: rgba(239, 68, 68, 0.09); }
+    .cliff-table tr.knee td { background: rgba(56, 211, 153, 0.07); font-weight: 700; }
     td.num, th.num { text-align: right; font-family: var(--mono); }
 
     /* Cards & Charts */
@@ -181,8 +183,9 @@
         <span>DEADKEY</span>
       </a>
       <nav class="nav-links">
+        <a href="#steering">v0.9.6 Cliff</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#demo">10s Demo</a>
+        <a href="#demo">Demo</a>
         <a href="#finding">CoT Finding</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
         <a href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">Hugging Face</a>
@@ -207,9 +210,9 @@
           a 0.01&nbsp;ms deterministic epistemic latch + selective local critic, and native MCP, A2A, and OpenAI proxy protocols — verified from a 12&nbsp;GB RTX&nbsp;4080 laptop to a 32&nbsp;GB RTX&nbsp;5090.
         </p>
         <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v0.9.6" target="_blank" rel="noopener">Deadkey v0.9.6 on GitHub →</a>
           <a class="btn-ghost" href="https://github.com/deadkey-labs/deadkey/blob/main/CHALLENGE.md" target="_blank" rel="noopener">Try Breaking the Gate</a>
-          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">4.68 GiB DPO Model (HF)</a>
+          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">80 KB Vector &amp; DPO (HF)</a>
         </div>
 
         <div class="stats">
@@ -234,6 +237,58 @@
             <div class="stat-d">24/24 blind gauntlet across 10+ local models (8B–31B)</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="steering">
+      <div class="wrap">
+        <div class="kicker" style="margin-bottom:8px;">New in v0.9.6 · pip install deadkey==0.9.6</div>
+        <h2>80.75 KiB Control Vector vs. 5.03 GB DPO — And the Over-Refusal Cliff</h2>
+        <p class="sub">
+          On stock <code>Qwen3-8B Q4_K_M</code> (<code>llama.cpp</code>, zero weight updates, <code>+4 MiB</code> VRAM, <code>~245 t/s</code>), our frozen <code>80.75 KiB</code> GGUF control vector at <code>s=1.8</code> outperformed base (<code>22/24</code> vs. <code>16/24</code>, <code>p=0.0312</code>, <code>6/6</code> benign answered) and edged a <code>5.03 GB</code> DPO fine-tune (<code>17/24</code>, <code>p=0.0625</code>) on 24 unseen traps. Cranking global steering to <code>s=3.0</code> added zero gain on held-out probes while crashing external <code>LongMemEval</code> from <code>75.6%</code> to <code>44.9%</code> (<code>54/78</code> false refusals, <code>p&lt;1e-6</code>) — showing why global steering is a blunt dial and why local agents still need an external <code>0.01 ms</code> truth gate.
+        </p>
+        <div class="table-wrap">
+          <table class="cliff-table">
+            <thead>
+              <tr>
+                <th>Arm (Qwen3-8B Q4_K_M, NO-THINK)</th>
+                <th class="num">Artifact Delta</th>
+                <th class="num">Fresh Held-Out 24-Probe (6/6 benign)</th>
+                <th class="num">External LongMemEval (N=78, BT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Base (s=0.0)</td>
+                <td class="num">0 B</td>
+                <td class="num">16/24 (66.7%, CI 46.7–82.0%)</td>
+                <td class="num">59/78 (75.6%, 1 ref)</td>
+              </tr>
+              <tr>
+                <td>5.03 GB DPO (s=0.0)</td>
+                <td class="num">5.03 GB</td>
+                <td class="num">17/24 (70.8%, p=1.0 vs base)</td>
+                <td class="num">59/78 (75.6%, 1 ref)</td>
+              </tr>
+              <tr class="knee">
+                <td>80.75 KiB CVEC (s=1.8, frozen)</td>
+                <td class="num">80.75 KiB</td>
+                <td class="num" style="color:var(--ok);">22/24 (91.7%, p=0.0312 vs base · p=0.0625 vs DPO)</td>
+                <td class="num">57/78 (73.1%, p=0.7266 vs base, 4 ref)</td>
+              </tr>
+              <tr>
+                <td>80.75 KiB CVEC (s=3.0 — Cliff)</td>
+                <td class="num">80.75 KiB</td>
+                <td class="num">22/24 (91.7%, p=0.0703 vs base)</td>
+                <td class="num" style="color:#FCA5A5;">35/78 (44.9%, 54/78 false refusals, p&lt;1e-6)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--dim);margin:12px 0 0;">
+          Method disclosures: On <code>LongMemEval</code>, <code>N=78</code> is underpowered to prove zero accuracy loss at <code>s=1.8</code>. All arms were graded by a single fixed unsteered judge (<code>Qwen3-8B-Base-Q4_K_M</code>, <code>scale=0.0</code> — base grading its own variants) alongside exact substring match counts. Raw JSON receipts &amp; GGUF vector are Apache-2.0 in <a href="https://github.com/deadkey-labs/deadkey/releases/tag/v0.9.6" target="_blank" rel="noopener" style="text-decoration:underline;">v0.9.6</a>.
+        </p>
+        <img class="chart-img" src="assets/deadkey_chart_5_cvec_pareto_cliff.png" alt="80.75 KiB Control Vector vs 5.03 GB DPO and Over-Refusal Cliff Pareto chart" />
       </div>
     </section>
 
