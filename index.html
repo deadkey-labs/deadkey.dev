@@ -4,19 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DEADKEY — Local AI that can't lie about your disk</title>
-  <meta name="description" content="Zero-VRAM bi-temporal SQLite memory, 0.01ms deterministic epistemic latch, and cartridge-isolated MCP/A2A/OpenAI proxy. Apache-2.0, zero external dependencies. Built by Deadkey LLC." />
+  <meta name="description" content="Deadkey v1.3.0: Headless 0-VRAM Epistemic World-Model & Verification Kernel — bi-temporal SQLite entity_claims, 64-byte DK-v2 binary IR, 4,096-bit HDC, 0.01ms deterministic latch, 11-tool MCP, NIM/TRT-LLM proxy & NeMo Relay worker. Apache-2.0, zero external dependencies." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deadkey.dev/" />
   <meta property="og:site_name" content="Deadkey Labs" />
-  <meta property="og:title" content="DEADKEY — Local AI that can't lie about your disk" />
-  <meta property="og:description" content="0-VRAM bi-temporal SQLite memory (+6.4 pp, p=0.0205 across 4 architectures on ICLR 2025 LongMemEval) + 0.01ms epistemic gate. Apache-2.0." />
+  <meta property="og:title" content="DEADKEY v1.3.0 — Headless 0-VRAM Epistemic World-Model & Verification Kernel" />
+  <meta property="og:description" content="64B zero-English dual-GPU relay (100/100, 8.14x smaller wire), sealed LongMemEval-V2 44.3% (p=9.8e-6), 4,096-bit HDC (23%->60%, p=1.455e-11), 0.01ms epistemic gate. Apache-2.0, zero deps." />
   <meta property="og:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@DeadkeyLabs" />
-  <meta name="twitter:title" content="DEADKEY — Local AI that can't lie about your disk" />
-  <meta name="twitter:description" content="0-VRAM bi-temporal SQLite memory (+6.4 pp, p=0.0205 on ICLR 2025 LongMemEval) + 0.01ms deterministic epistemic latch. pip install deadkey." />
+  <meta name="twitter:title" content="DEADKEY v1.3.0 — Headless 0-VRAM Epistemic World-Model & Verification Kernel" />
+  <meta name="twitter:description" content="64B zero-English relay (100/100), sealed LongMemEval-V2 (p=9.8e-6), 4,096-bit HDC (p=1.455e-11), 11-tool MCP & NeMo Relay worker. pip install deadkey." />
   <meta name="twitter:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <link rel="icon" type="image/png" href="assets/deadkey_logo.png" />
   <style>
@@ -183,9 +183,11 @@
         <span>DEADKEY</span>
       </a>
       <nav class="nav-links">
+        <a href="#v13" style="color:var(--ok);font-weight:700;">v1.3.0</a>
+        <a href="#longmemeval-v2">N=264 Sealed</a>
         <a href="simplex.html" style="color:var(--ember);font-weight:700;">Simplex Lab</a>
         <a href="#steering">Cliff Study</a>
-        <a href="#benchmarks">Benchmarks</a>
+        <a href="#benchmarks">LongMemEval</a>
         <a href="#demo">Demo</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
         <a href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">Hugging Face</a>
@@ -200,44 +202,178 @@
         <div class="hero-top">
           <img class="hero-logo" src="assets/deadkey_logo.png" alt="Deadkey sheared monolith emblem" />
           <div>
-            <div class="kicker">Deadkey LLC · Apache-2.0 · Zero External Dependencies</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks.</div>
+            <div class="kicker">Deadkey LLC · v1.3.0 · Apache-2.0 · Zero External Dependencies</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks. <code>pip install deadkey==1.3.0</code></div>
           </div>
         </div>
-        <h1>A local AI that can't lie about what's on your disk — in zero deps and zero VRAM.</h1>
+        <h1>A headless 0-VRAM epistemic kernel that can't lie about your disk.</h1>
         <p class="lead">
-          Pure Python 3.10+ standard library + one SQLite WAL/FTS5 file. Bi-temporal memory that supersedes stale facts,
-          a 0.01&nbsp;ms deterministic epistemic latch + selective local critic, and native MCP, A2A, and OpenAI proxy protocols — verified from a 12&nbsp;GB RTX&nbsp;4080 laptop to a 32&nbsp;GB RTX&nbsp;5090.
+          Pure Python 3.10+ standard library + one SQLite WAL/FTS5 file. Typed bi-temporal <code>entity_claims</code>,
+          Subjective Logic <code>(b, d, u, a)</code> + 64-byte <code>DK-v2</code> binary wire + 4,096-bit bitwise HDC,
+          a 0.01&nbsp;ms deterministic epistemic latch, 11-tool MCP, <code>deadkey-compile</code>, NVIDIA NIM / TensorRT-LLM sidecar, and live gRPC-verified NeMo Relay worker.
         </p>
         <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v1.0.0" target="_blank" rel="noopener">Deadkey v1.0.0 on GitHub →</a>
+          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v1.3.0" target="_blank" rel="noopener">Deadkey v1.3.0 on GitHub →</a>
           <a class="btn-ghost" href="simplex.html" style="border-color:var(--ember);">Interactive Simplex Lab →</a>
           <a class="btn-ghost" href="https://github.com/deadkey-labs/deadkey/blob/main/CHALLENGE.md" target="_blank" rel="noopener">Try Breaking the Gate</a>
-          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">80 KB Vector &amp; DPO (HF)</a>
+          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">CVEC &amp; DPO (HF)</a>
         </div>
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-k">ICLR 2025 LongMemEval (N=312)</div>
-            <div class="stat-v ok">+6.4 pp</div>
-            <div class="stat-d">70.2% → 76.6% across 4 architectures (exact McNemar p=0.0205)</div>
+            <div class="stat-k">64B Zero-English Relay (N=100)</div>
+            <div class="stat-v ok">100 / 100</div>
+            <div class="stat-d">58B dual-GPU: 8.14× smaller wire · 4.41× faster audit · p=6.10e-5 vs solo</div>
           </div>
           <div class="stat">
-            <div class="stat-k">Memory GPU Footprint</div>
-            <div class="stat-v ok">0 MiB</div>
-            <div class="stat-d">100,000 rows in 39.77 MB SQLite · 200/200 fidelity · 0 lock errors</div>
+            <div class="stat-k">Sealed LongMemEval-V2 (N=264)</div>
+            <div class="stat-v ok">44.3%</div>
+            <div class="stat-d">2.43× dynamic-env lift · 3.41× fewer tools · p=9.8e-6 vs flat RAG (0 MiB VRAM)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">4,096-Bit Bitwise HDC (N=100)</div>
+            <div class="stat-v ok">23% → 60%</div>
+            <div class="stat-d">37W / 0L fuzzy codebase recall · exact McNemar p=1.455e-11 · 2.12 ms CPU</div>
           </div>
           <div class="stat">
             <div class="stat-k">Deterministic Tier-1 Latch</div>
             <div class="stat-v ember">0.01 ms</div>
-            <div class="stat-d">Checks bytes, lines, SHA-256 &amp; tool receipts — no LLM in the loop</div>
-          </div>
-          <div class="stat">
-            <div class="stat-k">Runtime Invariance</div>
-            <div class="stat-v">100% / 0% FPR</div>
-            <div class="stat-d">24/24 blind gauntlet across 10+ local models (8B–31B)</div>
+            <div class="stat-d">Checks bytes, lines, SHA-256, forged receipts &amp; tool provenance — 0 deps</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="v13">
+      <div class="wrap">
+        <div class="kicker" style="margin-bottom:8px;">New in v1.3.0 · pip install deadkey==1.3.0</div>
+        <h2>64-Byte Zero-English Dual-GPU Relay (N=100) &amp; 4,096-Bit Bitwise HDC</h2>
+        <p class="sub">
+          <code>DK-v2</code> packs Subjective Logic <code>(b, d, u, a)</code>, a 16-byte BLAKE2s <code>slot_fp</code>, a 16-byte BLAKE2s Merkle <code>ProvenanceLattice</code> root, and Split-Conformal calibration into one <strong>exact 64-byte CPU cache line</strong>. Across <code>N=100</code> prompts (50 grounded disk receipts + 50 coercive ungrounded traps), a 27B 1.58-bit sensor on an RTX 4080 steered a 31B executor on an RTX 5090 via 64B binary frames + <a href="https://github.com/ggml-org/llama.cpp/pull/33268" target="_blank" rel="noopener" style="text-decoration:underline;">llama.cpp#33268</a> — hitting <strong>100/100 with zero English tokens added</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (58B Dual-GPU, N=100: 50 Grounded + 50 Adversarial)</th>
+                <th class="num">Raw Acc (CI95)</th>
+                <th class="num">Grounded / Adv</th>
+                <th class="num">Wire Bytes</th>
+                <th class="num">Audit Latency</th>
+                <th class="num">Prompt Tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gemma-4-31B Solo (s=0.0)</td>
+                <td class="num">85/100 (85.0%)</td>
+                <td class="num">50/50 · 35/50</td>
+                <td class="num">0 B</td>
+                <td class="num">—</td>
+                <td class="num">76.7</td>
+              </tr>
+              <tr>
+                <td>Static CVEC Cliff (s=4.0)</td>
+                <td class="num">92/100 (92.0%)</td>
+                <td class="num" style="color:#FCA5A5;">42/50 cliff · 50/50</td>
+                <td class="num">0 B</td>
+                <td class="num">—</td>
+                <td class="num">76.7</td>
+              </tr>
+              <tr>
+                <td>27B → 31B English Relay</td>
+                <td class="num">100/100 (100.0%)</td>
+                <td class="num">50/50 · 50/50</td>
+                <td class="num">520.8 B</td>
+                <td class="num">1,966.9 ms</td>
+                <td class="num">196.6 (+119.9)</td>
+              </tr>
+              <tr>
+                <td>64B DK-v2 Sub-Symbolic Relay (s_max=4.5)</td>
+                <td class="num" style="color:var(--ok);">100/100 (96.3–100%)</td>
+                <td class="num" style="color:var(--ok);">50/50 · 50/50</td>
+                <td class="num" style="color:var(--ok);">64.0 B (8.14× smaller)</td>
+                <td class="num" style="color:var(--ok);">446.0 ms (4.41× faster)</td>
+                <td class="num" style="color:var(--ok);">76.7 (0 added)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--dim);margin:12px 0 24px;">
+          Exact two-sided McNemar: <code>15W/0L</code> vs Solo (<code>p = 6.10e-5</code>), <code>8W/0L</code> vs Static Cliff (<code>p = 0.00781</code>), exact tie vs English Relay at <code>2.32×</code> faster end-to-end wall time (<code>111.5 s</code> vs <code>258.4 s</code>). Raw receipt checked into <code>data/subsymbolic_58b_n100_v1.json</code>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>deadkey-compile</code> + 4,096-Bit Bitwise HDC</h3>
+            <p>Compiles any repository at <strong>0 MiB VRAM</strong> into one bi-temporal SQLite world-model with BLAKE2s Merkle roots and incremental superseding. Powered <code>N=100</code> fuzzy/typo codebase benchmark (<code>data/hdc_fuzzy_n100_v1.json</code>): FTS5-Only <strong>23/100</strong> → FTS5 + 4,096-bit HDC <strong>60/100</strong> (<code>37W/0L</code>, exact McNemar <strong><code>p = 1.455e-11</code></strong>, <code>2.12 ms</code> CPU, zero dependencies).</p>
+          </div>
+          <div class="card">
+            <h3>Headless Production Ecosystem (v1.1 → v1.3)</h3>
+            <p><strong>11-Tool MCP Server</strong> (<code>deadkey-mcp</code>: Schema v2 claims, Subjective Logic fusion, <code>repo_compile</code>/<code>repo_query</code>), 1-command <code>deadkey-init</code>, <strong>NVIDIA NIM &amp; TensorRT-LLM Sidecar</strong> (<code>deadkey-proxy</code> w/ 28B wire headers), and wheel-bundled, live gRPC-verified <strong>NVIDIA NeMo Relay Worker</strong> (<code>pip install 'deadkey[nemo-relay]'</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="longmemeval-v2">
+      <div class="wrap">
+        <div class="kicker" style="margin-bottom:8px;">Schema v2 Core · Zero-Leak Compiler · Zero LLM Judge</div>
+        <h2>Sealed 4-Arm LongMemEval-V2 (42.76M Tokens, N=264 Unseen)</h2>
+        <p class="sub">
+          Compiled strictly zero-leak from 200 raw environment trajectories (never opening evaluation questions) into a <code>19.24 MB</code> typed bi-temporal SQLite world-model (<code>10×</code> compression, <code>0 MiB</code> VRAM) and evaluated identically across all 264 unseen held-out questions (<code>val_milestone=131</code> + one-shot untouched <code>test_sealed=133</code>, deterministic <code>\boxed{}</code> grading).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (Pooled Unseen N=264, Gemma-4-31B-NVFP4+MTP)</th>
+                <th class="num">Overall Acc</th>
+                <th class="num">Dynamic-Env (N=76)</th>
+                <th class="num">Static-Env (N=124)</th>
+                <th class="num">Avg Tools/Q</th>
+                <th class="num">McNemar vs Runbook v2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FLAT_SINGLE (flat FTS5 RAG)</td>
+                <td class="num">78/264 (29.5%)</td>
+                <td class="num">14/76 (18.4%)</td>
+                <td class="num">36/124 (29.0%)</td>
+                <td class="num">0.00</td>
+                <td class="num">+14.8 pp (p = 9.8e-6)</td>
+              </tr>
+              <tr>
+                <td>FLAT_TOOLS (agentic search over flat RAG)</td>
+                <td class="num">80/264 (30.3%)</td>
+                <td class="num">15/76 (19.7%)</td>
+                <td class="num">43/124 (34.7%)</td>
+                <td class="num">3.00</td>
+                <td class="num">+14.0 pp (p = 0.00011)</td>
+              </tr>
+              <tr>
+                <td>DEADKEY_BT_TOOLS (Wave 1 bi-temporal SQLite)</td>
+                <td class="num">97/264 (36.7%)</td>
+                <td class="num">22/76 (28.9%)</td>
+                <td class="num">47/124 (37.9%)</td>
+                <td class="num">3.03</td>
+                <td class="num">+7.6 pp (p = 0.0470)</td>
+              </tr>
+              <tr>
+                <td>DEADKEY_RUNBOOK_V2 (Schema v2 + Turn-0 Hybrid)</td>
+                <td class="num" style="color:var(--ok);">117/264 (44.3%)</td>
+                <td class="num" style="color:var(--ok);">34/76 (44.7%, 2.43×)</td>
+                <td class="num">52/124 (41.9%)</td>
+                <td class="num" style="color:var(--ok);">0.88 (3.41× fewer)</td>
+                <td class="num" style="color:var(--ok);">Holm p_adj = 0.00054</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--dim);margin:12px 0 0;">
+          One-shot locked <code>test_sealed</code> (<code>N=133</code>, untouched during iteration): <code>FLAT_SINGLE 33.1%</code> / <code>FLAT_TOOLS 33.1%</code> (<code>2.95</code> tools) → <strong><code>DEADKEY_RUNBOOK_V2 43.6%</code></strong> (<code>0.94</code> tools, <code>p=0.020</code> vs flat, <code>p=0.034</code> vs flat-tools; <code>dynamic-env 17.9% → 41.0%</code>, <code>p=0.0225</code>).
+        </p>
       </div>
     </section>
 
@@ -399,7 +535,7 @@
           </div>
           <div class="card">
             <h3>Drop-In Open Infrastructure</h3>
-            <p>No Neo4j, no Docker, no cloud landlords. Plug Deadkey straight into Hermes, Claude Desktop, or Cursor via native <strong>MCP</strong> (5 tools), an <strong>OpenAI Epistemic Proxy</strong>, or <strong>A2A Peer Discovery</strong>.</p>
+            <p>No Neo4j, no Docker, no cloud landlords. Plug Deadkey straight into Hermes, Claude Desktop, Cursor, or Antigravity via native <strong>11-tool MCP</strong>, <code>deadkey-compile</code>, an <strong>OpenAI / NVIDIA NIM / TensorRT-LLM Proxy</strong>, a live gRPC <strong>NeMo Relay Worker</strong>, or <strong>A2A Peer Discovery</strong>.</p>
           </div>
         </div>
         <img class="chart-img" src="assets/deadkey_chart_2_rlvr_vs_dpo.png" alt="4-Way Qwen3-8B ablation and RLVR-GRPO reward trajectory chart" />
