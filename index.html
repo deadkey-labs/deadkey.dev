@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DEADKEY — Local AI that can't lie about your disk</title>
-  <meta name="description" content="Deadkey v1.3.0: Headless 0-VRAM Epistemic World-Model & Verification Kernel — bi-temporal SQLite entity_claims, 64-byte DK-v2 binary IR, 4,096-bit HDC, 0.01ms deterministic latch, 11-tool MCP, NIM/TRT-LLM proxy & NeMo Relay worker. Apache-2.0, zero external dependencies." />
+  <title>DEADKEY v2.0.0 — Sealed KV &amp; Receipt-Bound Inference</title>
+  <meta name="description" content="Deadkey v2.0.0: Sealed KV (DK-KV) Merkle-checked, memory-epoch-bound integrity for llama.cpp KV slot files + bi-temporal SQLite world-model, 64B DK-v2 binary IR, 4,096-bit HDC, 11-tool MCP &amp; deadkey-kv CLI. Apache-2.0, Python 3.10+ stdlib core." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deadkey.dev/" />
   <meta property="og:site_name" content="Deadkey Labs" />
-  <meta property="og:title" content="DEADKEY v1.3.0 — Headless 0-VRAM Epistemic World-Model & Verification Kernel" />
-  <meta property="og:description" content="64B zero-English dual-GPU relay (100/100, 8.14x smaller wire), sealed LongMemEval-V2 44.3% (p=9.8e-6), 4,096-bit HDC (23%->60%, p=1.455e-11), 0.01ms epistemic gate. Apache-2.0, zero deps." />
+  <meta property="og:title" content="DEADKEY v2.0.0 — Sealed KV &amp; Receipt-Bound Inference" />
+  <meta property="og:description" content="Merkle-checked, memory-epoch-bound integrity for llama.cpp KV slot files (5.72 GB/s pure Python, 0.19 ms p50 epoch reject), 64B zero-English relay (100/100), sealed LongMemEval-V2 (p=9.8e-6), 4,096-bit HDC (p=1.455e-11). Apache-2.0." />
   <meta property="og:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@DeadkeyLabs" />
-  <meta name="twitter:title" content="DEADKEY v1.3.0 — Headless 0-VRAM Epistemic World-Model & Verification Kernel" />
-  <meta name="twitter:description" content="64B zero-English relay (100/100), sealed LongMemEval-V2 (p=9.8e-6), 4,096-bit HDC (p=1.455e-11), 11-tool MCP & NeMo Relay worker. pip install deadkey." />
+  <meta name="twitter:title" content="DEADKEY v2.0.0 — Sealed KV &amp; Receipt-Bound Inference" />
+  <meta name="twitter:description" content="Sealed KV (DK-KV) for llama.cpp slot files (shared-key BLAKE2s-128 MAC + bi-temporal memory-epoch invalidation), 64B zero-English relay (100/100), 4,096-bit HDC. pip install deadkey==2.0.0." />
   <meta name="twitter:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <link rel="icon" type="image/png" href="assets/deadkey_logo.png" />
   <style>
@@ -183,14 +183,14 @@
         <span>DEADKEY</span>
       </a>
       <nav class="nav-links">
-        <a href="#v13" style="color:var(--ok);font-weight:700;">v1.3.0</a>
+        <a href="#v20" style="color:var(--ok);font-weight:700;">v2.0.0 Sealed KV</a>
+        <a href="#v13">64B Relay</a>
         <a href="#longmemeval-v2">N=264 Sealed</a>
         <a href="simplex.html" style="color:var(--ember);font-weight:700;">Simplex Lab</a>
         <a href="#steering">Cliff Study</a>
-        <a href="#benchmarks">LongMemEval</a>
         <a href="#demo">Demo</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">Hugging Face</a>
+        <a href="https://pypi.org/project/deadkey/2.0.0/" target="_blank" rel="noopener">PyPI</a>
         <a class="pill" href="https://x.com/DeadkeyLabs" target="_blank" rel="noopener">@DeadkeyLabs</a>
       </nav>
     </div>
@@ -202,24 +202,30 @@
         <div class="hero-top">
           <img class="hero-logo" src="assets/deadkey_logo.png" alt="Deadkey sheared monolith emblem" />
           <div>
-            <div class="kicker">Deadkey LLC · v1.3.0 · Apache-2.0 · Zero External Dependencies</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks. <code>pip install deadkey==1.3.0</code></div>
+            <div class="kicker">Deadkey LLC · v2.0.0 · Apache-2.0 · Python 3.10+ Stdlib Core</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks. <code>pip install deadkey==2.0.0</code></div>
           </div>
         </div>
-        <h1>A headless 0-VRAM epistemic kernel that can't lie about your disk.</h1>
+        <h1>Receipt-bound inference &amp; Sealed KV for local AI.</h1>
         <p class="lead">
-          Pure Python 3.10+ standard library + one SQLite WAL/FTS5 file. Typed bi-temporal <code>entity_claims</code>,
-          Subjective Logic <code>(b, d, u, a)</code> + 64-byte <code>DK-v2</code> binary wire + 4,096-bit bitwise HDC,
-          a 0.01&nbsp;ms deterministic epistemic latch, 11-tool MCP, <code>deadkey-compile</code>, NVIDIA NIM / TensorRT-LLM sidecar, and live gRPC-verified NeMo Relay worker.
+          Pure Python 3.10+ standard-library core + one SQLite WAL/FTS5 file. <strong>Sealed KV (<code>DK-KV</code>)</strong> Merkle-checked,
+          memory-epoch-bound integrity for <code>llama.cpp</code> KV slot files, typed bi-temporal <code>entity_claims</code>,
+          Subjective Logic <code>(b, d, u, a)</code> + 64-byte <code>DK-v2</code> binary IR + 4,096-bit bitwise HDC,
+          deterministic commit gate, 11-tool MCP, <code>deadkey-compile</code>, and <code>deadkey-kv</code> CLI.
         </p>
         <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v1.3.0" target="_blank" rel="noopener">Deadkey v1.3.0 on GitHub →</a>
+          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v2.0.0" target="_blank" rel="noopener">Deadkey v2.0.0 on GitHub →</a>
+          <a class="btn-ghost" href="https://pypi.org/project/deadkey/2.0.0/" target="_blank" rel="noopener">PyPI 2.0.0</a>
           <a class="btn-ghost" href="simplex.html" style="border-color:var(--ember);">Interactive Simplex Lab →</a>
           <a class="btn-ghost" href="https://github.com/deadkey-labs/deadkey/blob/main/CHALLENGE.md" target="_blank" rel="noopener">Try Breaking the Gate</a>
-          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs" target="_blank" rel="noopener">CVEC &amp; DPO (HF)</a>
         </div>
 
         <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Sealed KV (DK-KV, 1.60 GB)</div>
+            <div class="stat-v ok">5.72 GB/s</div>
+            <div class="stat-d">Pure Python full check (279.8 ms p50, N=3) · 0.19 ms p50 epoch reject (N=30)</div>
+          </div>
           <div class="stat">
             <div class="stat-k">64B Zero-English Relay (N=100)</div>
             <div class="stat-v ok">100 / 100</div>
@@ -232,15 +238,51 @@
           </div>
           <div class="stat">
             <div class="stat-k">4,096-Bit Bitwise HDC (N=100)</div>
-            <div class="stat-v ok">23% → 60%</div>
+            <div class="stat-v ember">23% → 60%</div>
             <div class="stat-d">37W / 0L fuzzy codebase recall · exact McNemar p=1.455e-11 · 2.12 ms CPU</div>
           </div>
-          <div class="stat">
-            <div class="stat-k">Deterministic Tier-1 Latch</div>
-            <div class="stat-v ember">0.01 ms</div>
-            <div class="stat-d">Checks bytes, lines, SHA-256, forged receipts &amp; tool provenance — 0 deps</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v20">
+      <div class="wrap">
+        <div class="kicker" style="margin-bottom:8px;">New in v2.0.0 · pip install deadkey==2.0.0 · CLI: deadkey-kv</div>
+        <h2>Sealed KV (<code>DK-KV</code>): Tamper-Evident, Memory-Epoch-Bound Integrity for <code>llama.cpp</code></h2>
+        <p class="sub">
+          <code>DK-KV</code> pairs stock <code>llama.cpp</code> <code>--slot-save-path</code> (<code>qsgg</code>) KV files with a compact <code>192 + 16×N</code>-byte <code>.dkkv</code> Merkle sidecar (<code>6,304 B</code> for a <code>1.60 GB</code> / <code>382 × 4 MiB</code> slot). It defends against <strong>tampering on disk, accidental corruption, stale/rolled-back snapshots (<code>--max-age-s</code>), wrong-model or mismatched <code>control_vector_scale</code> restores, and restores after bi-temporal facts in <code>MemoryStore</code> have been superseded</strong>.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h3>Verify-Before-Restore Default &amp; Shared-Key MAC</h3>
+            <p><strong>Safe default (<code>lazy_overlap=False</code>):</strong> every chunk is hash-checked before <code>POST /slots/{id}?action=restore</code> touches VRAM. With <code>--secret-key-env</code> (<code>&gt;= 16 B</code>), <code>DK-KV</code> uses constant-time <code>hmac.compare_digest</code> keyed BLAKE2s-128 MACs. Without a key, it detects accidental corruption only. Opt-in <code>--overlap</code> runs Tier A (<code>11.9 ms</code> p50, <code>K=4</code> pre-gate catching a single middle chunk only <code>2/380 ≈ 0.53%</code> of the time) before Tier B full post-restore recovery + automatic <code>action=erase</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Honest Scope &amp; Prior Work</h3>
+            <p>Builds on signed-KV work including <a href="https://github.com/ksuma2109/kvcache_attest" target="_blank" rel="noopener" style="text-decoration:underline;">kvcache_attest</a>, <a href="https://arxiv.org/abs/2606.28958" target="_blank" rel="noopener" style="text-decoration:underline;">arXiv:2606.28958</a>, <a href="https://arxiv.org/abs/2608.09225" target="_blank" rel="noopener" style="text-decoration:underline;">KVGov</a>, and the <a href="https://www.rhizonymph.com/blog/activation-steering/" target="_blank" rel="noopener" style="text-decoration:underline;">RhizoNymph</a> vLLM fork. <strong>Shared-key software integrity — not GPU TEE attestation</strong>, does not prove which model ran, and does not stop prompt-injection KV computed honestly from attacker text (e.g., <a href="https://arxiv.org/abs/2607.19957" target="_blank" rel="noopener" style="text-decoration:underline;">HijackKV</a>, <a href="https://arxiv.org/abs/2611.34278" target="_blank" rel="noopener" style="text-decoration:underline;">Latent-in-the-Middle</a>).</p>
           </div>
         </div>
+
+        <div class="term">
+          <div class="term-bar">
+            <span>deadkey-kv · Python 3.10+ stdlib (0 external deps)</span>
+            <span>Measured on Ryzen 9 9950X3D · warm page cache</span>
+          </div>
+          <pre><span class="c-dim"># Seal &amp; verify a llama.cpp KV slot bound to MemoryStore epoch + shared-key MAC</span>
+export DEADKEY_KV_KEY="replace-with-32-byte-random-secret-key"
+deadkey-kv seal ./slot0.bin --model-id gemma-4-31b --cvec-scale 1.8 --store-db ./memory.db --secret-key-env DEADKEY_KV_KEY
+deadkey-kv verify-full ./slot0.bin --model-id gemma-4-31b --cvec-scale 1.8 --store-db ./memory.db --max-age-s 14400 --secret-key-env DEADKEY_KV_KEY
+
+<span class="c-dim"># Shipped pure-Python numbers (1.60 GB Gemma-4-31B qsgg slot, 382 x 4 MiB chunks -&gt; 6,304 B .dkkv):</span>
+  seal_kv_file (16T)         : <span class="c-ok">276.2 ms (5.79 GB/s, N=1)</span>
+  verify_kv_lazy (K=4)       : <span class="c-ok">11.9 ms p50 (N=5, range 11.9–15.4 ms)</span>
+  verify_kv_full (382/382)   : <span class="c-ok">279.8 ms p50 (N=3, 5.72 GB/s)</span>  <span class="c-dim">vs 883.4 ms 1T SHA-256 reference</span>
+  memory-epoch stale reject  : <span class="c-ok">0.19 ms p50 (N=30, p95 0.34 ms, 64 MiB fixture)</span></pre>
+        </div>
+        <p style="font-size:12.5px;color:var(--dim);margin:12px 0 0;">
+          Also includes <strong><code>[Experimental] deadkey.epistemic_quorum</code></strong> (correlation-discounted Subjective Logic fusion, per-peer monotonic replay dedup, and authenticated persistent off-box witness ledger — early <code>N=24</code> home-LAN validation, kept separate from core Sealed KV claims).
+        </p>
       </div>
     </section>
 
