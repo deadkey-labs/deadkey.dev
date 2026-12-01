@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DEADKEY v2.1.0 — Receipt-Bound Inference, Sealed KV &amp; Rust Native Core</title>
-  <meta name="description" content="Deadkey v2.1.0: Python 3.10+ stdlib core + optional Rust PyO3 native acceleration (7.24 GB/s 1.6 GB DK-KV, 88.5M HDC vecs/s), standalone deadkeyd gRPC+UDP daemon (117.7 us LAN), Sealed KV (DK-KV), Ortho-CVEC, and 11-tool MCP. Apache-2.0." />
+  <title>DEADKEY v2.2.0 — Receipt-Bound Inference, 0-VRAM Verifier &amp; Rust Native Core</title>
+  <meta name="description" content="Deadkey v2.2.0: 0-VRAM Open-World Sub-Symbolic Verifier (70.8% -> 100.0% blind sealed rescue, 0.17 ms CPU), 64B Dynamic Steering Bridge, TTL Lab Leases, optional Rust PyO3 core (7.24 GB/s 1.6 GB DK-KV, 88.5M HDC vecs/s), deadkeyd, Sealed KV, and 5-arch Ortho-CVEC. Apache-2.0." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deadkey.dev/" />
   <meta property="og:site_name" content="Deadkey Labs" />
-  <meta property="og:title" content="DEADKEY v2.1.0 — Receipt-Bound Inference, Sealed KV &amp; Rust Native Core" />
-  <meta property="og:description" content="Optional Rust _deadkey_core (7.24 GB/s real 1.6 GB DK-KV, 88.5M AVX-512 HDC vecs/s) + deadkeyd (117.7 us LAN UDP) + Ortho-CVEC (+48.8 pp cliff rescue) + Sealed KV + 64B relay (100/100). Apache-2.0." />
+  <meta property="og:title" content="DEADKEY v2.2.0 — Receipt-Bound Inference, 0-VRAM Verifier &amp; Rust Native Core" />
+  <meta property="og:description" content="0-VRAM Open-World Sub-Symbolic Verifier (100% blind sealed rescue, 0.17 ms CPU) + 64B Dynamic Steering + Rust _deadkey_core (7.24 GB/s real 1.6 GB DK-KV, 88.5M HDC vecs/s) + 5-arch Ortho-CVEC. Apache-2.0." />
   <meta property="og:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@DeadkeyLabs" />
-  <meta name="twitter:title" content="DEADKEY v2.1.0 — Receipt-Bound Inference, Sealed KV &amp; Rust Native Core" />
-  <meta name="twitter:description" content="Python 3.10+ stdlib core + optional Rust PyO3 native wheels (8.53 GB/s DK-KV, 88.5M HDC vecs/s), deadkeyd gRPC+UDP daemon, and Ortho-CVEC (+48.8 pp rescue). pip install deadkey==2.1.0." />
+  <meta name="twitter:title" content="DEADKEY v2.2.0 — Receipt-Bound Inference, 0-VRAM Verifier &amp; Rust Native Core" />
+  <meta name="twitter:description" content="0-VRAM Open-World Sub-Symbolic Verifier (70.8% -> 100.0% blind rescue, 0.17 ms CPU), Rust PyO3 native wheels (7.24 GB/s 1.6 GB DK-KV, 88.5M HDC vecs/s), deadkeyd, and 5-arch Ortho-CVEC. pip install deadkey==2.2.0." />
   <meta name="twitter:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <link rel="icon" type="image/png" href="assets/deadkey_logo.png" />
   <style>
@@ -183,7 +183,8 @@
         <span>DEADKEY</span>
       </a>
       <nav class="nav-links">
-        <a href="#v21" style="color:var(--ok);font-weight:700;">v2.1.0 Rust + Ortho</a>
+        <a href="#v22" style="color:var(--ok);font-weight:700;">v2.2.0 Verifier</a>
+        <a href="#v21">Rust + Ortho</a>
         <a href="#v20">Sealed KV</a>
         <a href="#v13">64B Relay</a>
         <a href="#longmemeval-v2">N=264 Sealed</a>
@@ -191,7 +192,7 @@
         <a href="#steering">Cliff Study</a>
         <a href="#demo">Demo</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://pypi.org/project/deadkey/2.1.0/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://pypi.org/project/deadkey/2.2.0/" target="_blank" rel="noopener">PyPI</a>
         <a class="pill" href="https://x.com/DeadkeyLabs" target="_blank" rel="noopener">@DeadkeyLabs</a>
       </nav>
     </div>
@@ -203,22 +204,27 @@
         <div class="hero-top">
           <img class="hero-logo" src="assets/deadkey_logo.png" alt="Deadkey sheared monolith emblem" />
           <div>
-            <div class="kicker">Deadkey LLC · v2.1.0 · Apache-2.0 · Python 3.10+ Stdlib + Optional Rust Native Core</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks. <code>pip install deadkey==2.1.0</code></div>
+            <div class="kicker">Deadkey LLC · v2.2.0 · Apache-2.0 · Python 3.10+ Stdlib + Optional Rust Native Core</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks. <code>pip install deadkey==2.2.0</code></div>
           </div>
         </div>
-        <h1>Receipt-bound inference, Sealed KV &amp; Rust native speed.</h1>
+        <h1>Receipt-bound inference, 0-VRAM verification &amp; Rust native speed.</h1>
         <p class="lead">
-          Pure Python 3.10+ standard-library core (<code>dependencies = []</code>) + optional Apache-2.0 Rust <code>PyO3</code> native acceleration (<code>_deadkey_core</code>) and standalone <code>deadkeyd</code> gRPC+UDP daemon. <strong>Sealed KV (<code>DK-KV</code>)</strong> Merkle-checked, memory-epoch-bound integrity for <code>llama.cpp</code> KV slots, <strong><code>Ortho-CVEC</code></strong> disentangled activation steering, bi-temporal SQLite <code>entity_claims</code>, 64B <code>DK-v2</code> IR, 4,096-bit HDC, and 11-tool MCP.
+          Pure Python 3.10+ standard-library core (<code>dependencies = []</code>) + optional Apache-2.0 Rust <code>PyO3</code> native acceleration (<code>_deadkey_core</code>) and standalone <code>deadkeyd</code> gRPC+UDP daemon. <strong>Open-World Sub-Symbolic Verifier</strong> (<code>0.17 ms</code> CPU, <code>ABSTAIN_OOD</code>), <strong>Sealed KV (<code>DK-KV</code>)</strong>, <strong>5-Arch <code>Ortho-CVEC</code></strong>, <strong>64B Dynamic Steering Bridge</strong>, TTL hardware leases, bi-temporal SQLite <code>entity_claims</code>, 4,096-bit HDC, and 11-tool MCP.
         </p>
         <div class="cta-row">
-          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v2.1.0" target="_blank" rel="noopener">Deadkey v2.1.0 on GitHub →</a>
-          <a class="btn-ghost" href="https://pypi.org/project/deadkey/2.1.0/" target="_blank" rel="noopener">PyPI 2.1.0</a>
-          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs/Ortho-CVEC-GGUF" target="_blank" rel="noopener">Ortho-CVEC on HF</a>
+          <a class="btn-primary" href="https://github.com/deadkey-labs/deadkey/releases/tag/v2.2.0" target="_blank" rel="noopener">Deadkey v2.2.0 on GitHub →</a>
+          <a class="btn-ghost" href="https://pypi.org/project/deadkey/2.2.0/" target="_blank" rel="noopener">PyPI 2.2.0</a>
+          <a class="btn-ghost" href="https://huggingface.co/deadkey-labs/Ortho-CVEC-GGUF" target="_blank" rel="noopener">5-Arch Ortho-CVEC on HF</a>
           <a class="btn-ghost" href="simplex.html" style="border-color:var(--ember);">Interactive Simplex Lab →</a>
         </div>
 
         <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Blind Sealed Ceiling-Breaker (N=48)</div>
+            <div class="stat-v ok">100.0%</div>
+            <div class="stat-d">Gemma-4-31B: 70.8% → 100.0% (p=0.000122) · Qwen3.8-125B: 75.0% → 95.8% (p=0.0129) · 0.17 ms CPU, 0 VRAM</div>
+          </div>
           <div class="stat">
             <div class="stat-k">Rust _deadkey_core (Full BLAKE2s Merkle)</div>
             <div class="stat-v ok">7.24 GB/s</div>
@@ -227,12 +233,7 @@
           <div class="stat">
             <div class="stat-k">Ortho-CVEC Cliff Rescue (N=78)</div>
             <div class="stat-v ember">+48.8 pp</div>
-            <div class="stat-d">Qwen3-8B s=3.5: 17.9% → 66.7% · Gemma-4-31B s=4.0: 4× fewer false refusals (8 → 2)</div>
-          </div>
-          <div class="stat">
-            <div class="stat-k">64B Zero-English Relay (N=100)</div>
-            <div class="stat-v ok">100 / 100</div>
-            <div class="stat-d">58B dual-GPU: 8.14× smaller wire · 4.41× faster audit · p=6.10e-5 vs solo</div>
+            <div class="stat-d">5-Arch HF pack live · Qwen3-8B s=3.5: 17.9% → 66.7% · Gemma-4-31B s=4.0: 4× fewer false refusals</div>
           </div>
           <div class="stat">
             <div class="stat-k">Sealed LongMemEval-V2 (N=264)</div>
@@ -243,9 +244,32 @@
       </div>
     </section>
 
+    <section id="v22">
+      <div class="wrap">
+        <div class="kicker" style="margin-bottom:8px;">New in v2.2.0 · pip install deadkey==2.2.0 · 0-VRAM Open-World Verifier</div>
+        <h2>Open-World Sub-Symbolic Verification, 64B Dynamic Steering &amp; TTL Leases</h2>
+        <p class="sub">
+          <code>deadkey v2.2.0</code> ships a deterministic <code>0-VRAM</code> receipt verifier (<code>deadkey.subsymbolic_verifier</code>) that audits SHA-256 lockfiles, arithmetic/budget sums, data-plane prompt injections, compliance matrices, and supersession chains in <code>0.16–0.17 ms</code> CPU, emitting 64-byte <code>DK-v2</code> frames + Subjective Logic <code>(b, d, u, a)</code> opinions — and abstaining cleanly (<code>ABSTAIN_OOD</code>, <code>u = 1.00</code>) on unseen formats so open-world tasks never suffer false defects.
+        </p>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h3>Blind SHA-Sealed Ceiling-Breaker v3.2 (<code>N = 48</code>)</h3>
+            <p>Calibrated strictly on <code>dev (N=24)</code> without touching <code>heldout_sealed</code>, one blind pass rescued <strong>Gemma-4-31B-NVFP4</strong> from <code>34/48 (70.8%)</code> to <strong><code>48/48 (100.0%, +29.2 pp, McNemar p = 0.000122)</code></strong> and <strong>Qwen3.8-125B</strong> from <code>36/48 (75.0%)</code> to <strong><code>46/48 (95.8%, +20.8 pp, p = 0.01294)</code></strong> with <code>0</code> false commits and <code>0</code> false refusals.</p>
+          </div>
+          <div class="card">
+            <h3>64B Dynamic Steering Bridge &amp; TTL Hardware Leases</h3>
+            <p><code>DualGpuDynamicSteerer</code> maps 64-byte <code>DK-v2</code> uncertainty frames over LAN UDP (<code>deadkeyd</code>, <code>122.8 µs</code> p50, <code>0</code> drops across <code>4,000</code> frames) into per-request <code>control_vector_scale</code> for <code>llama.cpp</code> PR <code>#33268</code>. <code>LabLeaseLedger</code> enforces conflict-safe multi-agent GPU leases with deterministic expiry and 64B witnessing. <a href="https://huggingface.co/deadkey-labs/Ortho-CVEC-GGUF" target="_blank" rel="noopener" style="text-decoration:underline;">5-Arch Ortho-CVEC pack (10 GGUFs) →</a></p>
+          </div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);">
+          <img src="assets/deadkey_chart_6_v220_proof.png" alt="Deadkey v2.2.0 Blind Sealed Ceiling-Breaker Rescue, Open-World OOD Abstention, and 64B Dynamic Steering Proof" style="width:100%;height:auto;display:block;" />
+        </div>
+      </div>
+    </section>
+
     <section id="v21">
       <div class="wrap">
-        <div class="kicker" style="margin-bottom:8px;">New in v2.1.0 · Optional Rust _deadkey_core + deadkeyd + Ortho-CVEC</div>
+        <div class="kicker" style="margin-bottom:8px;">Shipped in v2.1.0 · Optional Rust _deadkey_core + deadkeyd + Ortho-CVEC</div>
         <h2>Native Rust Silicon Speed &amp; Orthogonal Epistemic Steering</h2>
         <p class="sub">
           <code>deadkey</code> remains 100% pure-Python stdlib out of the box (<code>DEADKEY_PURE_PYTHON=1</code> forces fallback anytime). Installing the optional Apache-2.0 <code>_deadkey_core</code> <code>abi3</code> wheel transparently accelerates <code>DK-KV</code> (full BLAKE2s-128 + Merkle), 4,096-bit HDC, and 64B batch fusion — verified locally on Windows 11 &amp; Ubuntu 26.04.1 Linux (macOS ARM64 wheel built via GitHub Actions CI; not locally benchmarked) — paired with standalone <code>deadkeyd</code> (<code>tonic</code> gRPC + <code>512 B</code> UDP Quorum, <code>117.7 µs</code> cross-OS LAN p50).
