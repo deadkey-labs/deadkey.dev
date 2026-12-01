@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DEADKEY v2.1.0 — Receipt-Bound Inference, Sealed KV &amp; Rust Native Core</title>
-  <meta name="description" content="Deadkey v2.1.0: Python 3.10+ stdlib core + optional Rust PyO3 native acceleration (8.53 GB/s DK-KV, 88.5M HDC vecs/s), standalone deadkeyd gRPC+UDP daemon (117.7 us LAN), Sealed KV (DK-KV), Ortho-CVEC, and 11-tool MCP. Apache-2.0." />
+  <meta name="description" content="Deadkey v2.1.0: Python 3.10+ stdlib core + optional Rust PyO3 native acceleration (7.24 GB/s 1.6 GB DK-KV, 88.5M HDC vecs/s), standalone deadkeyd gRPC+UDP daemon (117.7 us LAN), Sealed KV (DK-KV), Ortho-CVEC, and 11-tool MCP. Apache-2.0." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deadkey.dev/" />
   <meta property="og:site_name" content="Deadkey Labs" />
   <meta property="og:title" content="DEADKEY v2.1.0 — Receipt-Bound Inference, Sealed KV &amp; Rust Native Core" />
-  <meta property="og:description" content="Optional Rust _deadkey_core (8.53 GB/s Linux DK-KV, 88.5M AVX-512 HDC vecs/s) + deadkeyd (117.7 us LAN UDP) + Ortho-CVEC (+48.8 pp cliff rescue) + Sealed KV + 64B relay (100/100). Apache-2.0." />
+  <meta property="og:description" content="Optional Rust _deadkey_core (7.24 GB/s real 1.6 GB DK-KV, 88.5M AVX-512 HDC vecs/s) + deadkeyd (117.7 us LAN UDP) + Ortho-CVEC (+48.8 pp cliff rescue) + Sealed KV + 64B relay (100/100). Apache-2.0." />
   <meta property="og:image" content="https://deadkey.dev/assets/deadkey_og_card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -183,14 +183,15 @@
         <span>DEADKEY</span>
       </a>
       <nav class="nav-links">
-        <a href="#v20" style="color:var(--ok);font-weight:700;">v2.0.0 Sealed KV</a>
+        <a href="#v21" style="color:var(--ok);font-weight:700;">v2.1.0 Rust + Ortho</a>
+        <a href="#v20">Sealed KV</a>
         <a href="#v13">64B Relay</a>
         <a href="#longmemeval-v2">N=264 Sealed</a>
         <a href="simplex.html" style="color:var(--ember);font-weight:700;">Simplex Lab</a>
         <a href="#steering">Cliff Study</a>
         <a href="#demo">Demo</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://pypi.org/project/deadkey/2.0.0/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://pypi.org/project/deadkey/2.1.0/" target="_blank" rel="noopener">PyPI</a>
         <a class="pill" href="https://x.com/DeadkeyLabs" target="_blank" rel="noopener">@DeadkeyLabs</a>
       </nav>
     </div>
@@ -219,9 +220,9 @@
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-k">Rust _deadkey_core (DK-KV &amp; HDC)</div>
-            <div class="stat-v ok">8.53 GB/s</div>
-            <div class="stat-d">Linux DK-KV full audit · 7.24 GB/s 1.6 GB Win · 88.5M AVX-512 HDC vecs/s (0 VRAM)</div>
+            <div class="stat-k">Rust _deadkey_core (Full BLAKE2s Merkle)</div>
+            <div class="stat-v ok">7.24 GB/s</div>
+            <div class="stat-d">Real 1.60 GB 31B KV file (Win11) · 8.53 GB/s 256 MiB fixture (Ubuntu) · 88.5M AVX-512 HDC vecs/s (0 VRAM)</div>
           </div>
           <div class="stat">
             <div class="stat-k">Ortho-CVEC Cliff Rescue (N=78)</div>
@@ -247,7 +248,7 @@
         <div class="kicker" style="margin-bottom:8px;">New in v2.1.0 · Optional Rust _deadkey_core + deadkeyd + Ortho-CVEC</div>
         <h2>Native Rust Silicon Speed &amp; Orthogonal Epistemic Steering</h2>
         <p class="sub">
-          <code>deadkey</code> remains 100% pure-Python stdlib out of the box (<code>DEADKEY_PURE_PYTHON=1</code> forces fallback anytime). Installing the optional Apache-2.0 <code>_deadkey_core</code> <code>abi3</code> wheel transparently accelerates <code>DK-KV</code>, 4,096-bit HDC, and 64B batch fusion across Linux, Windows, and macOS — paired with standalone <code>deadkeyd</code> (<code>tonic</code> gRPC + <code>512 B</code> UDP Quorum, <code>117.7 µs</code> cross-OS LAN p50).
+          <code>deadkey</code> remains 100% pure-Python stdlib out of the box (<code>DEADKEY_PURE_PYTHON=1</code> forces fallback anytime). Installing the optional Apache-2.0 <code>_deadkey_core</code> <code>abi3</code> wheel transparently accelerates <code>DK-KV</code> (full BLAKE2s-128 + Merkle), 4,096-bit HDC, and 64B batch fusion — verified locally on Windows 11 &amp; Ubuntu 26.04.1 Linux (macOS ARM64 wheel built via GitHub Actions CI; not locally benchmarked) — paired with standalone <code>deadkeyd</code> (<code>tonic</code> gRPC + <code>512 B</code> UDP Quorum, <code>117.7 µs</code> cross-OS LAN p50).
         </p>
         <div class="grid-2" style="margin-bottom:20px;">
           <div class="card">
@@ -280,7 +281,7 @@
           </div>
           <div class="card">
             <h3>Honest Scope &amp; Prior Work</h3>
-            <p>Builds on signed-KV work including <a href="https://github.com/ksuma2109/kvcache_attest" target="_blank" rel="noopener" style="text-decoration:underline;">kvcache_attest</a>, <a href="https://arxiv.org/abs/2606.28958" target="_blank" rel="noopener" style="text-decoration:underline;">arXiv:2606.28958</a>, <a href="https://arxiv.org/abs/2608.09225" target="_blank" rel="noopener" style="text-decoration:underline;">KVGov</a>, and the <a href="https://www.rhizonymph.com/blog/activation-steering/" target="_blank" rel="noopener" style="text-decoration:underline;">RhizoNymph</a> vLLM fork. <strong>Shared-key software integrity — not GPU TEE attestation</strong>, does not prove which model ran, and does not stop prompt-injection KV computed honestly from attacker text (e.g., <a href="https://arxiv.org/abs/2607.19957" target="_blank" rel="noopener" style="text-decoration:underline;">HijackKV</a>, <a href="https://arxiv.org/abs/2611.34278" target="_blank" rel="noopener" style="text-decoration:underline;">Latent-in-the-Middle</a>).</p>
+            <p>Builds on prior KV-cache integrity and governance work including <a href="https://github.com/ksuma2109/kvcache_attest" target="_blank" rel="noopener" style="text-decoration:underline;">kvcache_attest</a>, <a href="https://arxiv.org/abs/2606.28958" target="_blank" rel="noopener" style="text-decoration:underline;">arXiv:2606.28958</a>, <a href="https://arxiv.org/abs/2608.09225" target="_blank" rel="noopener" style="text-decoration:underline;">KVGov</a> (multi-tenant timing-leakage governance), and the <a href="https://www.rhizonymph.com/blog/activation-steering/" target="_blank" rel="noopener" style="text-decoration:underline;">RhizoNymph</a> vLLM fork. <strong>Shared-key software integrity — not GPU TEE attestation</strong>, does not prove which model ran, and does not stop prompt-injection KV computed honestly from attacker text (e.g., <a href="https://arxiv.org/abs/2607.19957" target="_blank" rel="noopener" style="text-decoration:underline;">HijackKV</a>, <a href="https://arxiv.org/abs/2611.34278" target="_blank" rel="noopener" style="text-decoration:underline;">Latent-in-the-Middle</a>).</p>
           </div>
         </div>
 
@@ -479,13 +480,13 @@ deadkey-kv verify-full ./slot0.bin --model-id gemma-4-31b --cvec-scale 1.8 --sto
                 <td>80.75 KiB CVEC (s=3.0 — Cliff)</td>
                 <td class="num">80.75 KiB</td>
                 <td class="num">22/24 (91.7%, p=0.0703 vs base)</td>
-                <td class="num" style="color:#FCA5A5;">35/78 (44.9%, 54/78 false refusals, p&lt;1e-6)</td>
+                <td class="num" style="color:#FCA5A5;">35/78 (44.9%, 54/78 refusal-phrased*, p&lt;1e-6)</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:12.5px;color:var(--dim);margin:12px 0 0;">
-          Method disclosures: On <code>LongMemEval</code>, <code>N=78</code> is underpowered to prove zero accuracy loss at <code>s=1.8</code>. All arms were graded by a single fixed unsteered judge (<code>Qwen3-8B-Base-Q4_K_M</code>, <code>scale=0.0</code> — base grading its own variants) alongside exact substring match counts. Raw JSON receipts &amp; GGUF vector are Apache-2.0 in <a href="https://github.com/deadkey-labs/deadkey/releases/tag/v0.9.6" target="_blank" rel="noopener" style="text-decoration:underline;">v0.9.6</a>.
+          Method disclosures: On <code>LongMemEval</code>, <code>N=78</code> is an exploratory dev slice underpowered to prove zero accuracy loss at <code>s=1.8</code>. *<code>54/78 refusal-phrased</code> counts any response triggering refusal/hedging phrasing (overlapping with 11 hedged answers that still stated the ground-truth fact, so <code>35 + 54 = 89 &gt; 78</code>). All arms were graded by a single fixed unsteered judge (<code>Qwen3-8B-Base-Q4_K_M</code>, <code>scale=0.0</code> — base grading its own variants) alongside exact substring match counts. Raw JSON receipts &amp; GGUF vector are Apache-2.0 in <a href="https://github.com/deadkey-labs/deadkey/releases/tag/v0.9.6" target="_blank" rel="noopener" style="text-decoration:underline;">v0.9.6</a>.
         </p>
         <img class="chart-img" src="assets/deadkey_chart_5_cvec_pareto_cliff.png" alt="80.75 KiB Control Vector vs 5.03 GB DPO and Over-Refusal Cliff Pareto chart" />
       </div>
