@@ -44,37 +44,60 @@
       background: var(--bg); color: var(--text);
       font-family: var(--sans); line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
     a { color: var(--text); text-decoration: none; }
-    code { font-family: var(--mono); font-size: 0.92em; background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 5px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    code { font-family: var(--mono); font-size: 0.92em; background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(14px, 4.5vw, 24px); }
+    section[id] { scroll-margin-top: 78px; }
 
     /* Nav */
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(6, 7, 10, 0.88);
+      background: rgba(6, 7, 10, 0.90);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      min-height: 62px; gap: 12px; padding: 8px 0;
     }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: 0.14em; font-size: 15px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.14em; font-size: 15px; flex-shrink: 0; }
     .brand img { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 15px; font-size: 13px; color: var(--muted); flex-wrap: wrap; min-width: 0; }
     .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      min-width: 40px; min-height: 36px; padding: 6px 10px;
+      border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
     .mode-switch {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px; gap: 2px;
+      border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0;
     }
     .mode-btn {
       border: 0; background: transparent; color: var(--muted);
-      font-family: var(--mono); font-size: 11.5px; font-weight: 700;
-      padding: 5px 11px; border-radius: 999px; cursor: pointer;
-      transition: background .15s, color .15s;
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; cursor: pointer;
+      transition: background .15s, color .15s; white-space: nowrap;
     }
     .mode-btn.active { background: var(--ember); color: #06070A; }
+    @media (max-width: 960px) {
+      .nav { flex-wrap: wrap; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; width: 100%; order: 3;
+        flex-direction: column; align-items: flex-start; gap: 2px;
+        padding: 10px 0 6px; border-top: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; padding: 9px 4px; font-size: 14.5px; }
+    }
 
     /* Mode visibility */
     body.mode-plain .deep-only { display: none !important; }
@@ -82,25 +105,25 @@
 
     /* Hero */
     .hero {
-      padding: 74px 0 58px;
+      padding: clamp(38px, 7vw, 74px) 0 clamp(34px, 6vw, 58px);
       border-bottom: 1px solid var(--border);
       background: radial-gradient(760px 340px at 50% 0%, rgba(255, 98, 36, 0.09), transparent 72%);
     }
-    .hero-top { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; flex-wrap: wrap; }
+    .hero-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
     .hero-logo {
-      width: 64px; height: 64px; border-radius: 14px;
+      width: 58px; height: 58px; border-radius: 14px;
       border: 1px solid var(--border);
       box-shadow: 0 0 34px rgba(255, 98, 36, 0.18);
     }
     .kicker {
-      font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--ember); font-weight: 700;
     }
     h1 {
-      margin: 10px 0 16px; font-size: clamp(34px, 5vw, 56px);
-      line-height: 1.07; letter-spacing: -0.028em; max-width: 900px;
+      margin: 10px 0 16px; font-size: clamp(29px, 6.2vw, 56px);
+      line-height: 1.08; letter-spacing: -0.028em; max-width: 900px;
     }
-    .lead { font-size: 18.5px; color: var(--muted); max-width: 780px; margin: 0 0 28px; }
+    .lead { font-size: clamp(15.5px, 2.5vw, 18.5px); color: var(--muted); max-width: 780px; margin: 0 0 24px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; align-items: center; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
@@ -195,18 +218,41 @@
       font-family: var(--mono); font-size: 12px; padding: 6px 11px; border-radius: 7px; cursor: pointer;
     }
     .ctab.active { background: var(--surface-2); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
-    .console-body { padding: 20px; font-family: var(--mono); font-size: 13px; color: #dbe2ef; }
+    .console-body { padding: 16px; font-family: var(--mono); font-size: 12.5px; color: #dbe2ef; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     /* Tables & Cards */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
-    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
     th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); background: var(--surface-2); }
     tr:last-child td { border-bottom: none; }
     tr.hi td { background: rgba(56, 211, 153, 0.07); font-weight: 700; }
     td.num, th.num { text-align: right; font-family: var(--mono); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+    .silicon-ribbon { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .silicon-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11.5px; color: var(--text);
+    }
+    .tag-status {
+      display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px;
+      border-radius: 999px; margin-bottom: 10px;
+    }
+    .tag-lab { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(56,211,153,0.4); }
+    .tag-rd { background: rgba(56,189,248,0.12); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+    .tag-ember { background: var(--ember-soft); color: var(--ember); border: 1px solid rgba(255,98,36,0.4); }
+    @media (max-width: 640px) {
+      section { padding: 40px 0; }
+      h2 { font-size: 23px; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .cta-row > * { justify-content: center; text-align: center; }
+      .install-chip { max-width: 100%; overflow-x: auto; font-size: 12.5px; }
+      .stat-v { font-size: 24px; }
+    }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 20px 22px;
@@ -232,20 +278,23 @@
         <img src="assets/deadkey_logo.png" alt="Deadkey logo" />
         <span>DEADKEY</span>
       </a>
-      <nav class="nav-links">
-        <a href="#v240" style="color:var(--cyan);font-weight:700;">v2.4.0 Live</a>
-        <a href="#sandbox" style="color:var(--ok);font-weight:700;">Try Sandbox</a>
-        <a href="#multiarch">5-Arch Proof</a>
-        <a href="#drift">4-Bit KV Study</a>
-        <a href="#console">Silicon Console</a>
-        <a href="#enterprise">Enterprise</a>
-        <a href="simplex.html" style="color:var(--ember);font-weight:700;">DK-v2 Simplex</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#use-cases" style="color:var(--ok);font-weight:700;" onclick="closeNav()">Use Cases</a>
+        <a href="#horizon" style="color:var(--ember);font-weight:700;" onclick="closeNav()">On the Horizon</a>
+        <a href="#v240" style="color:var(--cyan);font-weight:700;" onclick="closeNav()">v2.4.0 Live</a>
+        <a href="#sandbox" onclick="closeNav()">Try Sandbox</a>
+        <a href="#multiarch" onclick="closeNav()">Proof</a>
+        <a href="#console" onclick="closeNav()">Console</a>
+        <a href="simplex.html" onclick="closeNav()">Simplex Lab</a>
         <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
         <a href="https://pypi.org/project/deadkey/2.4.0/" target="_blank" rel="noopener">PyPI</a>
       </nav>
-      <div class="mode-switch" role="group" aria-label="Explanation depth">
-        <button id="btnPlain" class="mode-btn active" onclick="setMode('plain')">Plain English</button>
-        <button id="btnDeep" class="mode-btn" onclick="setMode('deep')">Silicon Deep-Dive</button>
+      <div class="nav-right">
+        <div class="mode-switch" role="group" aria-label="Explanation depth">
+          <button id="btnPlain" class="mode-btn active" onclick="setMode('plain')">Plain</button>
+          <button id="btnDeep" class="mode-btn" onclick="setMode('deep')">Deep-Dive</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Toggle menu">Menu</button>
       </div>
     </div>
   </header>
@@ -256,7 +305,7 @@
         <div class="hero-top">
           <img class="hero-logo" src="assets/deadkey_logo.png" alt="Deadkey emblem" />
           <div>
-            <div class="kicker">Deadkey Labs · v2.4.0 LIVE on PyPI · Apache-2.0 · Zero-Dependency Python + Rust Native Core</div>
+            <div class="kicker">Deadkey Labs · NVIDIA Inception Member · v2.4.0 on PyPI · Apache-2.0</div>
             <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">Nothing commits until the receipt locks.</div>
           </div>
         </div>
@@ -264,7 +313,7 @@
         <h1>Stop AI agents from silently committing lies.</h1>
 
         <p class="lead plain-only">
-          Autonomous agents fail silently when KV caches drift across layouts or weight updates, MCP servers rug-pull tool schemas mid-session, or models miss a 1-character hash diff. <strong>Deadkey <code>v2.4.0</code></strong> runs at <strong><code>0 MiB</code> GPU VRAM</strong> in front of <code>vLLM</code>, <code>LMCache</code>, <code>SGLang</code>, <code>llama.cpp</code>, and MCP — delivering <strong>OpenSSL 3.5.5-verifiable DSSE receipts</strong>, a <strong><code>0.037 ms</code> MCP TOFU latch</strong>, and live <strong><code>kv-seal/v1.1</code></strong> keeping <strong>99.3% of warm TTFT savings</strong>.
+          AI agents fail quietly when they act on outdated memory, corrupted prompt caches, or altered tools — and still tell you everything succeeded. <strong>Deadkey</strong> is an open-source, <strong><code>0 MiB</code> GPU-VRAM</strong> verification layer that sits in front of any AI model or agent stack: blocking bad state before execution, signing tamper-proof receipts anyone can verify offline, and keeping your GPUs running at full speed.
         </p>
         <p class="lead deep-only">
           Pure Python 3.10+ stdlib core (<code>dependencies = []</code>) + optional Apache-2.0 Rust <code>PyO3</code> core (<code>_deadkey_core v0.2.0</code>, AVX-512 <code>VPOPCNTDQ</code>, <code>ed25519-dalek</code> + <code>rayon</code>) &amp; standalone <code>deadkeyd</code>. <code>v2.4.0</code> ships standard <strong>DSSE 1.0 <code>in-toto</code> v1</strong> Ed25519 envelopes (verified offline on Linux via raw <code>OpenSSL 3.5.5</code> + Git bare-remote <code>pre-receive</code> refusal), pre-execution <strong>MCP TOFU schema-pinning</strong> (<code>mcp_latch.py</code>), and consumer-derived <strong><code>kv-seal/v1.1</code></strong> blocking <code>6/6</code> attacks on live <code>vLLM 0.34.0</code> + <code>LMCache 0.5.7.post1</code>.
@@ -300,6 +349,39 @@
             <div class="stat-k">Rust Ed25519 Batch Verify (32T)</div>
             <div class="stat-v ember">558k–590k/s</div>
             <div class="stat-d">49k 1T sign/s · 39k 1T verify/s (256 B, no fsync) · 1,000-entry full chained ledger audited offline in 11.5 ms</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relatable Real-World Use Cases -->
+    <section id="use-cases">
+      <div class="wrap">
+        <div class="kicker" style="color:var(--ok);margin-bottom:8px;">Why Teams Adopt Deadkey · Plain-English Use Cases</div>
+        <h2>Where Deadkey Protects Real AI Workflows</h2>
+        <p class="sub">
+          Whether you are shipping coding agents, running private enterprise RAG, sharing one GPU across multiple assistants, or building offline edge AI — Deadkey stops silent state corruption before it hits production.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-status tag-lab">Coding &amp; CI/CD Agents</span>
+            <h3>No More Hallucinated Merges or Sneaky Tool Swaps</h3>
+            <p>Agents frequently read a file, miss an edit two turns later, or trust an MCP server whose schema changed mid-run. Deadkey pins tool definitions before execution and stamps every approved action with an offline-verifiable Git &amp; OpenSSL cryptographic receipt.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-lab">Enterprise Knowledge &amp; Regulated RAG</span>
+            <h3>Memory That Knows What Was True — and When</h3>
+            <p>Standard vector databases silently resurface superseded policies, expired prices, and deleted records. Deadkey's bi-temporal memory tracks exact validity windows and conflicts so agents never act on yesterday's revoked rules.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-rd">Shared-GPU &amp; Multi-Agent Serving</span>
+            <h3>Keep 99.3% of Warm Cache Speed Without Cross-Talk</h3>
+            <p>Sharing a fast GPU across multiple agents via <code>vLLM</code>, <code>LMCache</code>, or <code>SGLang</code> risks silent cache corruption on weight updates or layout changes. Deadkey's <code>kv-seal</code> verifies every shard at sub-millisecond overhead and resets only the exact corrupted slot.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-ember">Sovereign Local &amp; Mobile Edge AI</span>
+            <h3>Private AI Across Desktop and Phone — Zero Cloud Leakage</h3>
+            <p>Keep sensitive operational data strictly on your own workstation and mobile silicon. Deadkey runs at <code>0 MiB</code> GPU VRAM with hardware-backed cryptographic approvals and a single portable Rust core across Windows, Linux, and Android.</p>
           </div>
         </div>
       </div>
@@ -607,10 +689,69 @@
         </div>
       </div>
     </section>
+
+    <!-- On the Horizon: Active Multi-Silicon Lab R&D -->
+    <section id="horizon">
+      <div class="wrap">
+        <div class="kicker" style="color:var(--ember);margin-bottom:8px;">On the Horizon · Active Lab Frontiers (Upcoming v2.5+ &amp; Frontier 6)</div>
+        <h2>Building Across NVIDIA, AMD, Samsung &amp; Android</h2>
+        <p class="sub">
+          Deadkey isn't just a paper-thin wrapper — we engineer directly on bare-metal desktop GPUs, 3D V-Cache CPUs, and native Android mobile silicon. Here is what is currently in active lab testing and staged for upcoming open-source releases:
+        </p>
+
+        <div class="silicon-ribbon">
+          <span class="silicon-chip"><strong style="color:var(--ok);">NVIDIA</strong> Blackwell sm_120 · RTX 5090 &amp; 4080 · vLLM / LMCache / CUDA 13</span>
+          <span class="silicon-chip"><strong style="color:var(--ember);">AMD</strong> Ryzen 9 9950X3D 3D V-Cache · AVX-512 · AI Developer Program</span>
+          <span class="silicon-chip"><strong style="color:var(--cyan);">Samsung</strong> 9100 PRO Gen5 NVMe (11.91 GB/s) · Galaxy S24 Ultra &amp; Tab S11 · Knox StrongBox &amp; UFS 4.0</span>
+          <span class="silicon-chip"><strong style="color:var(--amber);">Android</strong> Native Jetpack Compose · UniFFI 0.33 ARM64 · KeyMint &amp; 16 KiB ABI</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-status tag-lab">Lab Verified · Staging for v2.5.0</span>
+            <h3>Zero-VRAM Subsymbolic Verification Sidecars</h3>
+            <p>Deterministic CPU math, unit-consistency, and data-plane injection guards running alongside neural models with zero fine-tuning. In lab blind A/B testing, sidecars lifted <code>Gemma-4-31B</code> from <code>85.4% &rarr; 100.0%</code> (<code>48/48</code> in <code>48.9 s</code>) and <code>4.68 GiB Qwen3-8B</code> from <code>72.9% &rarr; 89.6%</code> — bringing flagship reliability to compact local models.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-lab">Lab Verified · Staging for v2.5.0</span>
+            <h3>Sharded Fast-Weight Slot Banks (<code>ShardedDkSlotBank</code>)</h3>
+            <p>Sub-millisecond associative slot memory holding <code>4,096</code> exact facts in <code>64 MiB</code> (<code>&lt;0.3 ms</code> CPU lookup) with exact Schur-complement unlearning and canonical entity alias resolution — compiled from one Rust crate to Windows, Linux, and <code>arm64-v8a</code> Android.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-rd">Active Lab Prototype · Frontier 6</span>
+            <h3>Revocation-Aware <code>.dkkv</code> Instant-Boot Snapshots</h3>
+            <p>A validly signed KV-cache snapshot can still resurrect a deleted fact baked into its prefix tensors. Our dependency-bound <code>.dkkv</code> prototype pairs chunked AEAD + Merkle sealing with live slot-bank revocation — fast-rejecting deleted dependencies in <code>0.56 ms</code> while keeping <code>0%</code> false invalidation on unrelated edits.</p>
+          </div>
+          <div class="card">
+            <span class="tag-status tag-ember">Active R&amp;D · Frontier 6</span>
+            <h3>Sovereign Mobile + Desktop Cross-Silicon Mesh</h3>
+            <p>Connecting pocket Android silicon (Samsung Galaxy S24 Ultra &amp; Tab S11 running native Rust + StrongBox hardware signatures + UFS 4.0 cold vaults) with desktop NVIDIA RTX workstations over encrypted Tailnet — optimistic local execution with asynchronous desktop verification and zero cloud lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding:36px 24px;border-top:1px solid var(--border);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 26px;">
+        <div style="max-width:680px;">
+          <div class="kicker" style="color:var(--ok);">Ecosystem Membership</div>
+          <div style="font-size:17px;font-weight:700;margin:6px 0 6px;">Deadkey LLC is a member of NVIDIA Inception</div>
+          <p style="margin:0;font-size:14px;color:var(--muted);">
+            Deadkey builds open-source cryptographic provenance, revocation-aware KV-cache sealing (<code>kv-seal</code>), and zero-VRAM verification sidecars accelerated on NVIDIA Blackwell and multi-GPU CUDA inference stacks.
+          </p>
+        </div>
+        <div style="padding:6px;">
+          <img src="assets/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception Program Member" style="height:78px;width:auto;display:block;border-radius:6px;" />
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
-    <div>&copy; 2026 Deadkey LLC &middot; Apache License 2.0 &middot; Pure Python 3.10+ Stdlib + Optional Rust <code>_deadkey_core</code></div>
+    <div>
+      <div>&copy; 2026 Deadkey LLC &middot; Apache License 2.0 &middot; Pure Python 3.10+ Stdlib + Optional Rust <code>_deadkey_core</code></div>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:6px;">&copy; 2026 NVIDIA Corporation. All rights reserved. NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</div>
+    </div>
     <div style="display:flex;gap:18px;flex-wrap:wrap;">
       <a href="https://github.com/deadkey-labs/deadkey" target="_blank" rel="noopener">GitHub</a>
       <a href="https://pypi.org/project/deadkey/" target="_blank" rel="noopener">PyPI</a>
@@ -845,6 +986,21 @@ function setMode(mode) {
   document.body.className = mode === "deep" ? "mode-deep" : "mode-plain";
   document.getElementById("btnPlain").classList.toggle("active", mode === "plain");
   document.getElementById("btnDeep").classList.toggle("active", mode === "deep");
+}
+
+function toggleNav() {
+  const nav = document.getElementById("navLinks");
+  const btn = document.getElementById("navToggle");
+  if (!nav || !btn) return;
+  const open = nav.classList.toggle("open");
+  btn.textContent = open ? "Close" : "Menu";
+}
+
+function closeNav() {
+  const nav = document.getElementById("navLinks");
+  const btn = document.getElementById("navToggle");
+  if (nav) nav.classList.remove("open");
+  if (btn) btn.textContent = "Menu";
 }
 
 function selectCase(idx) {
